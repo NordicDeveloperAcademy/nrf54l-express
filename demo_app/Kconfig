@@ -1,0 +1,22 @@
+mainmenu "nRF54L Crash Course demo"
+
+config SYSTEM_OFF_GRTC_LFCLK_EN
+	bool "Enable GRTC & LFCLK in System OFF Mode"
+	default y
+
+choice SYSTEM_ON_RAM_RETENTION
+	bool "System On RAM retention"
+	default RAM_256KB
+
+config RAM_256KB
+    bool "RETENTION_RAM_256KB"
+
+config RAM_192KB
+    bool "RETENTION_RAM_192KB"
+
+config RAM_96KB
+    bool "RETENTION_RAM_96KB"
+
+endchoice
+
+source "Kconfig.zephyr"

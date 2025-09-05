@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth LE Throughput Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Bluetooth LE Throughput Monitor</h1>
+                    <p class="subtitle">Web-based Bluetooth LE Analytics Dashboard | nRF54L Crash Course - Lesson 5</p>
+                    <div class="lesson-link">
+                        <a href="#" id="lessonLink" class="lesson-btn">
+                            <span class="lesson-icon">📚</span>
+                            <span class="lesson-text">Go through Lesson 5 to learn how to use this tool</span>
+                            <span class="lesson-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="theme-slider"></span>
+                        <span class="theme-label">🌙</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="control-panel">
+                <button id="connectBtn" class="btn btn-primary">
+                    <span class="btn-icon">🔗</span>
+                    Connect to Device
+                </button>
+                <button id="disconnectBtn" class="btn btn-secondary" disabled>
+                    <span class="btn-icon">❌</span>
+                    Disconnect
+                </button>
+            </div>
+
+            <div class="status-section">
+                <div class="status-card">
+                    <h3>Connection Status</h3>
+                    <div id="connectionStatus" class="status-indicator disconnected">Disconnected</div>
+                    <div id="deviceInfo" class="device-info"></div>
+                    <div id="connectionDetails" class="connection-details" style="display: none;">
+                        <div class="connection-detail-item">
+                            <span class="detail-label">L2CAP MTU:</span>
+                            <span id="l2capMtu" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">PHY:</span>
+                            <span id="phyInfo" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">Interval:</span>
+                            <span id="intervalInfo" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">Latency:</span>
+                            <span id="latencyInfo" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">Timeout:</span>
+                            <span id="timeoutInfo" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">DataLen TX:</span>
+                            <span id="dataLenTx" class="detail-value">-</span>
+                        </div>
+                        <div class="connection-detail-item">
+                            <span class="detail-label">DataLen RX:</span>
+                            <span id="dataLenRx" class="detail-value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-section">
+                <div class="throughput-display">
+                    <h2>Throughput</h2>
+                    <div id="throughputValue" class="throughput-value">0</div>
+                    <div id="throughputUnit" class="throughput-unit">kbps</div>
+                    <div class="packets-per-sec">
+                        <span id="packetsPerSec" class="packets-value">0</span>
+                        <span class="packets-unit">packets/sec</span>
+                    </div>
+                    <div class="throughput-stats">
+                        <div class="stat">
+                            <span class="stat-label">Total Bytes:</span>
+                            <span id="totalBytes">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Packets:</span>
+                            <span id="totalPackets">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Duration:</span>
+                            <span id="duration">0s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="graph-section">
+                    <div class="graph-header">
+                        <h3>Real-time Throughput Graph</h3>
+                        <div class="graph-controls">
+                            <button id="pauseGraph" class="btn btn-small">⏸️ Pause</button>
+                            <button id="clearGraph" class="btn btn-small">🗑️ Clear</button>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                        <canvas id="throughputCanvas" width="800" height="300"></canvas>
+                        <div class="graph-overlay">
+                            <div class="y-axis-labels">
+                                <span class="y-label" data-value="200">200</span>
+                                <span class="y-label" data-value="150">150</span>
+                                <span class="y-label" data-value="100">100</span>
+                                <span class="y-label" data-value="50">50</span>
+                                <span class="y-label" data-value="0">0</span>
+                            </div>
+                            <div class="x-axis-labels">
+                                <span class="x-label">60s</span>
+                                <span class="x-label">45s</span>
+                                <span class="x-label">30s</span>
+                                <span class="x-label">15s</span>
+                                <span class="x-label">0s</span>
+                            </div>
+                            <div class="x-axis-label">Time</div>
+                        </div>
+                    </div>
+                    <div class="graph-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: #2563eb;"></span>
+                            <span id="graphLegendUnit">Throughput (kbps)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-display">
+                <div class="data-section-header">
+                    <h3>Received Packets</h3>
+                    <button id="clearData" class="btn btn-small">Clear</button>
+                </div>
+                
+                <div class="data-format-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="formatToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="format-label">Show Hex Format (ASCII when off)</span>
+                </div>
+
+                <div class="data-container">
+                    <div id="dataDisplay" class="data-output"></div>
+                </div>
+            </div>
+
+            <div class="log-section">
+                <h3>Event Log</h3>
+                <div id="eventLog" class="log-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+        </div>
+    </div>
+
+    <script src="bluetoothle-app.js"></script>
+</body>
+</html>
