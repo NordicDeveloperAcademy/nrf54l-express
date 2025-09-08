@@ -434,11 +434,7 @@ class BluetoothThroughputMonitor {
      * @returns {Object} - Object containing value, unit, and calculation details
      */
     convertThroughputUnits(kbps) {
-        // Detailed calculation breakdown:
-        // 1 KB/s = 1024 bytes/s
-        // 1 kbps = 1000 bits/s = 125 bytes/s = 0.1220703125 KB/s
-        // 1 Mbps = 1000 kbps = 1,000,000 bits/s
-        
+
         const calculations = {
             originalKBps: kbps,
             bytesPerSecond: kbps * 1024, // Convert KB/s to bytes/s
