@@ -1,0 +1,13 @@
+diff --git a/drivers/mpsl/clock_control/Kconfig b/drivers/mpsl/clock_control/Kconfig
+index 7d86eace43..b780067b1b 100644
+--- a/drivers/mpsl/clock_control/Kconfig
++++ b/drivers/mpsl/clock_control/Kconfig
+@@ -5,7 +5,7 @@
+ #
+ 
+ config CLOCK_CONTROL_MPSL
+-	bool
++	bool "CLOCK_CONTROL_MPSL"
+ 	depends on MPSL
+ 	depends on CLOCK_CONTROL
+ 	depends on !MPSL_USE_EXTERNAL_CLOCK_CONTROL

@@ -4,6 +4,12 @@ nRF54L15 Demo
 Requirements
 ************
 
+Build
+************
+- west init -l .
+- cd ../ && west update
+- west build -b <BOARD> demo_app
+
 Demo devices
 ============
 
@@ -39,3 +45,6 @@ Button 2 puts the device into Processing demo state, where the device solves 1M 
 Button 3 puts the device into Sleep Modes demo state.
 If the device is already in System ON Idle, it enters System OFF.
 If the device is running some other demo, it enters System ON Idle.
+
+
+

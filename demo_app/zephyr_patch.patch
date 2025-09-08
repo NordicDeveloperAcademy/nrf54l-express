@@ -1,0 +1,28 @@
+diff --git a/drivers/timer/nrf_grtc_timer.c b/drivers/timer/nrf_grtc_timer.c
+index 2809d8b3d60..3c5b48f4fc6 100644
+--- a/drivers/timer/nrf_grtc_timer.c
++++ b/drivers/timer/nrf_grtc_timer.c
+@@ -564,6 +564,17 @@ void sys_clock_set_timeout(int32_t ticks, bool idle)
+ 
+ 	system_timeout_set_abs(target_time);
+ }
++void sys_clock_disable(void)
++{
++	int err;
++	struct onoff_manager *mgr =
++		z_nrf_clock_control_get_onoff((clock_control_subsys_t)CLOCK_CONTROL_NRF_TYPE_LFCLK);
++
++	nrfx_grtc_uninit();
++	err = onoff_release(mgr);
++	__ASSERT_NO_MSG(err >= 0);
++	nrfx_coredep_delay_us(1000);
++}
+ 
+ #if defined(CONFIG_NRF_GRTC_TIMER_APP_DEFINED_INIT)
+ int nrf_grtc_timer_clock_driver_init(void)
+@@ -573,3 +584,5 @@ int nrf_grtc_timer_clock_driver_init(void)
+ #else
+ SYS_INIT(sys_clock_driver_init, PRE_KERNEL_2, CONFIG_SYSTEM_CLOCK_INIT_PRIORITY);
+ #endif
++
++
