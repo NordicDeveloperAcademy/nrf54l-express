@@ -2,7 +2,7 @@ mainmenu "nRF54L Crash Course demo"
 
 config SYSTEM_OFF_GRTC_LFCLK_EN
 	bool "Enable GRTC & LFCLK in System OFF Mode"
-	default y
+	default n
 
 choice SYSTEM_ON_RAM_RETENTION
 	bool "System On RAM retention"
