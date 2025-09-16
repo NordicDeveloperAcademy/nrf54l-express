@@ -1,4 +1,4 @@
-This repository is the source code for the binaries and web application for lesson 5 of nRF54L Series Express Course 
+This repository is the source code for the binaries and web application for lesson 5 of [nRF54L Series Express Course]( https://academy.nordicsemi.com/courses/nrf54l-series-express-course/ ) 
  
  
 There are 3 directories in the repository:
