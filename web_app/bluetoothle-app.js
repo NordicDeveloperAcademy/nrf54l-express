@@ -162,8 +162,8 @@ class BluetoothThroughputMonitor {
         if (lessonLink) {
             lessonLink.addEventListener('click', (e) => {
                 e.preventDefault();
-                // Replace with your actual lesson URL
-                window.open('https://academy.nordicsemi.com/courses/nrf54l-crash-course/lessons/lesson-5/', '_blank');
+                // Lesson URL
+                window.open('https://academy.nordicsemi.com/courses/nrf54l-series-express-course/lessons/lesson-5-development-choices-and-demo/', '_blank');
             });
         }
         
