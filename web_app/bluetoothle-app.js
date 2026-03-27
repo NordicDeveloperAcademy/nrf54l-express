@@ -39,7 +39,7 @@
 class BluetoothThroughputMonitor {
     constructor() {
         // Application version
-        this.version = '0.8';
+        this.version = '0.9';
         
         // Nordic UART Service (NUS) UUIDs
         this.NUS_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -196,6 +196,9 @@ class BluetoothThroughputMonitor {
                         manufacturerData: [{
                             companyIdentifier: 0x5900 // Looking for advertising data 0x5900
                         }]
+                    },
+                    {
+                        services: [this.NUS_SERVICE_UUID]
                     }
                 ],
                 optionalServices: [
