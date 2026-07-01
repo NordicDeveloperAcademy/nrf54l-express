@@ -169,7 +169,7 @@ static int conn_params_update(const uint16_t conn_interval_1250us)
 		LOG_ERR("L%03d bt_conn_get_info() returned err %d", __LINE__, err);
 	}
 
-	if (info.le.interval == conn_interval_1250us) {
+	if (BT_GAP_US_TO_CONN_INTERVAL(info.le.interval_us) == conn_interval_1250us) {
 		return 0;
 	}
 
