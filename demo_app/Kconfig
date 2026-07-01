@@ -1,4 +1,4 @@
-mainmenu "nRF54L Crash Course demo"
+mainmenu "nRF54L Express Course demo"
 
 config SYSTEM_OFF_GRTC_LFCLK_EN
 	bool "Enable GRTC & LFCLK in System OFF Mode"
