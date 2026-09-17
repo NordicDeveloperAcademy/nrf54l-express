@@ -17,7 +17,7 @@ There are 3 directories in the repository:
  
 The repository has 2 branches:
 * main -includes standard configuration of demo_app, peer_app and web_app and requires:<br />
-  **nRF Connect SDK version**: 3.4.0
+  **nRF Connect SDK version**: 3.4.1
  
 * grtc_off - extended configuration of demo_app in a form of **west workspace**. It includes nRFConnect SDK patches which allow to disable GRTC in System OFF. GRTC is disabled in System OFF by default in prj.conf by:
  
@@ -25,5 +25,5 @@ The repository has 2 branches:
   **CONFIG_SYSTEM_OFF_GRTC_LFCLK_EN**=n
  
   This branch requires:<br />
-  - **nRF Connect SDK version**: 3.4.0 - for peer_app<br />
-  - **nRF Connect toolchain version**: 3.4.0 (standalone or included in SDK) - for demo_app
+  - **nRF Connect SDK version**: 3.4.1 - for peer_app<br />
+  - **nRF Connect toolchain version**: 3.4.1 (standalone or included in SDK) - for demo_app
